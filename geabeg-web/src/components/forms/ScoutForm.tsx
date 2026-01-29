@@ -35,8 +35,6 @@ export const ScoutForm = () => {
       const scout = await getStudent(student_id!);
       if (!scout) return;
 
-      console.log(scout);
-
       reset({
         name: scout.name,
         age: scout.age,
@@ -80,9 +78,11 @@ export const ScoutForm = () => {
 
         const data = response.data;
 
-        setValue("address.city", data.localidade);
-        setValue("address.uf", data.uf);
-        setValue("address.address", data.logradouro);
+        if (data) {
+          setValue("address.city", data.localidade);
+          setValue("address.uf", data.uf);
+          setValue("address.address", data.logradouro);
+        }
       } catch (err) {
         console.error("Erro ao buscar CEP", err);
       }
