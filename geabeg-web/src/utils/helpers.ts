@@ -1,3 +1,4 @@
+import { differenceInYears } from "date-fns";
 import type { DonationFormInputs } from "../types/donation";
 import { PayerStatus, type ProductFormInputs } from "../types/product";
 import { ScoutCategoryType, type Scout, type ScoutFormInputs, type StudentPayload } from "../types/scout";
@@ -128,7 +129,7 @@ export function mountStudentPayload(
     name: scoutForm.name,
     cpf: unmask(scoutForm.cpf),
     bith_date: scoutForm.birthDate,
-    age: scoutForm.age,
+    age: calculateAge(scoutForm.birthDate),
     rg: scoutForm.rg,
     phone_number: unmask(scoutForm.phoneNumber),
     adress: scoutForm.address.address,
@@ -187,6 +188,30 @@ export const mountPayerPayload = (scouts: Scout[]) => {
 export const isoToBrDate = (date: string) => {
   const [year, month, day] = date.split("-");
   return `${day}/${month}/${year}`;
+}
+
+
+export const calculateAge = (date: string) => {
+  const now = new Date();
+  const [day, month, year] = date?.split("/");
+
+  const birthDate = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
+
+  return differenceInYears(now, birthDate);
+}
+
+export const verifyCategoryBasedInAge = (age: number) => {
+  let category: ScoutCategoryType = ScoutCategoryType.LOBINHO;
+
+  if (age >= 11 && age < 15) category = ScoutCategoryType.ESCOTEIRO;
+  else if (age >= 15 && age < 18) category = ScoutCategoryType.SENIOR;
+  else if (age >= 18 && age < 22) category = ScoutCategoryType.PIONEIRO;
+
+  return category;
 }
 
 
