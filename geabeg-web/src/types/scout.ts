@@ -24,8 +24,8 @@ export type Address = {
   cep: string;
   uf: string;
   city: string;
-  complement: string;
-  landmark: string;
+  complement?: string;
+  landmark?: string;
 }
 
 export type Responsible = {
@@ -50,9 +50,7 @@ export interface Scout {
 }
 
 export interface ScoutFormInputs {
-  observations: string;
   name: string;
-  age: number;
   category: ScoutCategoryType;
   cpf: string;
   birthDate: string;
